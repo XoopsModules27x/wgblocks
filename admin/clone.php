@@ -93,7 +93,7 @@ require_once __DIR__ . '/footer.php';
 /**
  * @param $path
  */
-function cloneFileFolder($path)
+function cloneFileFolder($path): void
 {
     global $patKeys;
     global $patValues;
@@ -136,7 +136,7 @@ function cloneFileFolder($path)
  *
  * @return bool
  */
-function createLogo($dirname)
+function createLogo($dirname): bool
 {
     if (!\extension_loaded('gd')) {
         return false;

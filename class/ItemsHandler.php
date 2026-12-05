@@ -71,7 +71,7 @@ class ItemsHandler extends \XoopsPersistableObjectHandler
      *
      * @return int reference to the {@link Get} object
      */
-    public function getInsertId()
+    public function getInsertId(): int
     {
         return $this->db->getInsertId();
     }
@@ -84,7 +84,7 @@ class ItemsHandler extends \XoopsPersistableObjectHandler
      * @param string $order
      * @return int
      */
-    public function getCountItems(int $start = 0, int $limit = 0, string $sort = 'item_id ASC, item_name', string $order = 'ASC')
+    public function getCountItems(int $start = 0, int $limit = 0, string $sort = 'item_id ASC, item_name', string $order = 'ASC'): int
     {
         $crCountItems = new \CriteriaCompo();
         $crCountItems = $this->getItemsCriteria($crCountItems, $start, $limit, $sort, $order);
@@ -99,7 +99,7 @@ class ItemsHandler extends \XoopsPersistableObjectHandler
      * @param string $order
      * @return array
      */
-    public function getAllItems(int $start = 0, int $limit = 0, string $sort = 'item_id ASC, item_name', string $order = 'ASC')
+    public function getAllItems(int $start = 0, int $limit = 0, string $sort = 'item_id ASC, item_name', string $order = 'ASC'): array
     {
         $crAllItems = new \CriteriaCompo();
         $crAllItems = $this->getItemsCriteria($crAllItems, $start, $limit, $sort, $order);
@@ -113,9 +113,9 @@ class ItemsHandler extends \XoopsPersistableObjectHandler
      * @param int $limit
      * @param string $sort
      * @param string $order
-     * @return int
+     * @return \CriteriaCompo
      */
-    private function getItemsCriteria($crItems, int $start, int $limit, string $sort, string $order)
+    private function getItemsCriteria($crItems, int $start, int $limit, string $sort, string $order) :\CriteriaCompo
     {
         $crItems->setStart($start);
         $crItems->setLimit($limit);

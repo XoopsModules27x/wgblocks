@@ -19,8 +19,8 @@
 defined('XOOPS_ROOT_PATH') || exit('Restricted access');
 
 /**
- * @param $val
- * @return float|int
+ * @param float|int $val
+ * @return int
  */
 function wgblocksReturnBytes($val)
 {
@@ -28,6 +28,6 @@ function wgblocksReturnBytes($val)
         'K', 'k' => (int)$val * 1024,
         'M', 'm' => (int)$val * 1048576,
         'G', 'g' => (int)$val * 1073741824,
-        default => $val,
+        default => (int)$val,
     };
 }

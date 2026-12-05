@@ -29,6 +29,7 @@ namespace XoopsModules\Wgblocks;
 defined('XOOPS_ROOT_PATH') || exit('Restricted access');
 
 use XoopsModules\Wgblocks;
+use Xoops\ModuleTools\Common;
 
 /**
  * Class Utility
@@ -60,7 +61,7 @@ class Utility
      *
      * @return string Trimmed string.
      */
-    public static function truncateHtml(string $text, int $length = 100, string $ending = '...', bool $exact = false, bool $considerHtml = true)
+    public static function truncateHtml(string $text, int $length = 100, string $ending = '...', bool $exact = false, bool $considerHtml = true): string
     {
         if ($considerHtml) {
             // if the plain text is shorter than the maximum length, return the whole text
@@ -158,7 +159,7 @@ class Utility
      * @param array|null $options
      * @return \XoopsFormDhtmlTextArea|\XoopsFormEditor
      */
-    public static function getEditor(?\Xmf\Module\Helper $helper = null, ?array $options = null)
+    public static function getEditor(?\Xmf\Module\Helper $helper = null, ?array $options = null): \XoopsFormDhtmlTextArea|\XoopsFormEditor
     {
         /** @var Wgblocks\Helper $helper */
         if (null === $options) {
@@ -194,7 +195,7 @@ class Utility
      * @param $about
      * @return string
      */
-    public static function makeDonationForm($about)
+    public static function makeDonationForm($about): string
     {
         $donationform = [
             0   => '<form name="donation" id="donation" action="https://xoops.org/modules/xdonations/" method="post" onsubmit="return xoopsFormValidate_donation();">',
@@ -254,7 +255,7 @@ var hasSelected = false; var selectBox = myform.item[A][amount];for (i = 0; i < 
      *
      * @return string
      */
-    public static function UcFirstAndToLower($str)
+    public static function UcFirstAndToLower($str): string
     {
         return \ucfirst(\mb_strtolower(\trim($str)));
     }

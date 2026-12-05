@@ -35,8 +35,9 @@ require_once \XOOPS_ROOT_PATH . '/modules/wgblocks/include/common.php';
  * Function show block
  * @param  $options
  * @return array
+ * @throws Exception
  */
-function b_wgblocks_items_show($options)
+function b_wgblocks_items_show($options): array
 {
     $moduleDirName = \basename(\dirname(__DIR__));
 
@@ -111,8 +112,9 @@ function b_wgblocks_items_show($options)
  * Function edit block
  * @param  $options
  * @return string
+ * @throws Exception
  */
-function b_wgblocks_items_edit($options)
+function b_wgblocks_items_edit($options): string
 {
     $helper = Helper::getInstance();
     $itemsHandler = $helper->getHandler('Items');

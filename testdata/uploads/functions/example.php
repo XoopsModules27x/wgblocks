@@ -21,7 +21,7 @@
 /**
  * @return string
  */
-function wgblocks_func_example()
+function wgblocks_func_example(): string
 {
 
     return 'This is my content of php example function';

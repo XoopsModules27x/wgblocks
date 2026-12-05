@@ -36,18 +36,20 @@ class Items extends \XoopsObject
     /**
      * @var int
      */
-    public $start = 0;
+    public int $start = 0;
 
     /**
      * @var int
      */
-    public $limit = 0;
+    public int $limit = 0;
 
     /**
      * Constructor
      */
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('item_id', \XOBJ_DTYPE_INT);
         $this->initVar('item_name', \XOBJ_DTYPE_TXTBOX);
         $this->initVar('item_type', \XOBJ_DTYPE_INT);
@@ -75,22 +77,22 @@ class Items extends \XoopsObject
      * The new inserted $Id
      * @return integer id
      */
-    public function getNewInsertedIdItems()
+    public function getNewInsertedIdItems(): int
     {
         return $GLOBALS['xoopsDB']->getInsertId();
     }
 
     /**
      * @public function getForm
-     * @param bool $action
+     *
      * @return \XoopsThemeForm
      */
-    public function getFormItems(bool $action = false)
+    public function getFormItems(): \XoopsThemeForm
     {
         $helper = \XoopsModules\Wgblocks\Helper::getInstance();
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+
+        $action = $_SERVER['REQUEST_URI'];
+
         $isAdmin = \is_object($GLOBALS['xoopsUser']) && $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid());
         // Title
         $title = $this->isNew() ? \_AM_WGBLOCKS_ITEM_ADD : \_AM_WGBLOCKS_ITEM_EDIT;
@@ -165,10 +167,10 @@ class Items extends \XoopsObject
      * @param null $maxDepth
      * @return array
      */
-    public function getValuesItems($keys = null, $format = null, $maxDepth = null)
+    public function getValuesItems($keys = null, $format = null, $maxDepth = null): array
     {
         $helper   = \XoopsModules\Wgblocks\Helper::getInstance();
-        $utility  = new \XoopsModules\Wgblocks\Common\SysUtility();
+        $utility  = new \Xoops\ModuleTools\Common\SysUtility();
         $ret      = $this->getValues($keys, $format, $maxDepth);
         $typeText = '';
 
@@ -211,7 +213,7 @@ class Items extends \XoopsObject
      *
      * @return array
      */
-    public function toArrayItems()
+    public function toArrayItems(): array
     {
         $ret = [];
         $vars = $this->getVars();

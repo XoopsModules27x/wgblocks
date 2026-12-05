@@ -19,10 +19,8 @@ use Xmf\Module\Helper;
 use Xmf\Request;
 use Xmf\Yaml;
 use XoopsModules\Wgblocks;
-use XoopsModules\Wgblocks\{
-    Common,
-    Utility
-};
+use XoopsModules\Wgblocks\Utility;
+use Xoops\ModuleTools\Common;
 
 require_once dirname(__DIR__, 3) . '/include/cp_header.php';
 require \dirname(__DIR__) . '/preloads/autoloader.php';
@@ -45,6 +43,7 @@ switch ($op) {
             loadSampleData();
         } else {
             xoops_cp_header();
+            echo '<div style="margin:20px"></div>';
             xoops_confirm(['ok' => 1, 'op' => 'load'], 'index.php', \constant('_CO_WGBLOCKS_ADD_SAMPLEDATA_OK'), \constant('_CO_WGBLOCKS_CONFIRM'));
             xoops_cp_footer();
         }
@@ -55,15 +54,16 @@ switch ($op) {
 }
 
 // XMF TableLoad for SAMPLE data
-function loadSampleData()
+function loadSampleData(): void
 {
     global $xoopsConfig;
 
     $moduleDirName      = \basename(\dirname(__DIR__));
-    $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
+
+    $helper = Wgblocks\Helper::getInstance();
 
     $utility      = new Wgblocks\Utility();
-    $configurator = new Common\Configurator();
+    $configurator = new Common\Configurator($helper->path());
 
     $tables = Helper::getHelper($moduleDirName)->getModule()->getInfo('tables');
 
@@ -96,7 +96,7 @@ function loadSampleData()
     \redirect_header('../admin/index.php', 1, \constant('_CO_WGBLOCKS_SAMPLEDATA_SUCCESS'));
 }
 
-function saveSampleData()
+function saveSampleData(): void
 {
     global $xoopsConfig;
 
@@ -138,7 +138,7 @@ function saveSampleData()
     \redirect_header('../admin/index.php', 1, \constant('_CO_WGBLOCKS_SAVE_SAMPLEDATA_SUCCESS'));
 }
 
-function exportSchema()
+function exportSchema(): void
 {
     $moduleDirName      = \basename(\dirname(__DIR__));
     $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
@@ -167,11 +167,9 @@ function exportSchema()
  * @param string $replace
  * @return int number of rows inserted
  * @throws Exception
- * @throws Exception
  */
 function loadTableFromArrayWithReplace(string $table, array $data, string $search, string $replace)
 {
-    /** @var \XoopsDatabase $db */
     $db = \XoopsDatabaseFactory::getDatabaseConnection();
     $prefixedTable = $db->prefix($table);
     $count = 0;
