@@ -21,7 +21,7 @@
 defined('XOOPS_ROOT_PATH') || exit('Restricted access');
 
 use XoopsModules\Wgblocks;
-use XoopsModules\Wgblocks\Common;
+use Xoops\ModuleTools\Common;
 
 /**
  * @param \XoopsModule $module
@@ -51,7 +51,7 @@ function xoops_module_install_wgblocks()
 
     $helper       = Wgblocks\Helper::getInstance();
     $utility      = new Wgblocks\Utility();
-    $configurator = new Common\Configurator();
+    $configurator = new Common\Configurator($helper->path());
 
     // Load language files
     $helper->loadLanguage('admin');

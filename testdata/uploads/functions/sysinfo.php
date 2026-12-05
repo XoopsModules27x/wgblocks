@@ -21,7 +21,7 @@
 /**
  * @return string
  */
-function wgblocks_func_sysinfo()
+function wgblocks_func_sysinfo(): string
 {
     
     $ret = '';

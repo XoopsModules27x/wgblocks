@@ -21,7 +21,7 @@ declare(strict_types=1);
  * @author       Goffy - Wedega.com - Email:webmaster@wedega.com - Website:https://xoops.wedega.com
  */
 
-use XoopsModules\Wgblocks\Common;
+use Xoops\ModuleTools\Common;
 
 require_once \dirname(__DIR__) . '/preloads/autoloader.php';
 require_once __DIR__ . '/header.php';
@@ -39,7 +39,7 @@ $adminObject->addInfoBoxLine(\sprintf( '<label>' . \_AM_WGBLOCKS_THEREARE_ITEMS 
 
 // Upload Folders
 $folder = [];
-$configurator = new Common\Configurator();
+$configurator = new Common\Configurator($helper->path());
 if ($configurator->uploadFolders) {
     foreach (\array_keys($configurator->uploadFolders) as $i) {
         $folder[] = $configurator->uploadFolders[$i];
@@ -60,7 +60,7 @@ if ($helper->getConfig('displaySampleButton')) {
     $adminObject->addItemButton(\constant('_CO_WGBLOCKS_ADD_SAMPLEDATA'), '__DIR__ . /../../testdata/index.php?op=load');
     $adminObject->addItemButton(\constant('_CO_WGBLOCKS_SAVE_SAMPLEDATA'), '__DIR__ . /../../testdata/index.php?op=save');
 //    $adminObject->addItemButton(\constant('_CO_WGBLOCKS_EXPORT_SCHEMA'), '__DIR__ . /../../testdata/index.php?op=exportschema', 'add');
-    $adminObject->renderButton('left');
+    $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
 }
 $GLOBALS['xoopsTpl']->assign('index', $adminObject->renderIndex());
 // End Test Data
