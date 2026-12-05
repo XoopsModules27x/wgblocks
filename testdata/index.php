@@ -19,7 +19,6 @@ use Xmf\Module\Helper;
 use Xmf\Request;
 use Xmf\Yaml;
 use XoopsModules\Wgblocks;
-use XoopsModules\Wgblocks\Utility;
 use Xoops\ModuleTools\Common;
 
 require_once dirname(__DIR__, 3) . '/include/cp_header.php';
@@ -62,7 +61,7 @@ function loadSampleData(): void
 
     $helper = Wgblocks\Helper::getInstance();
 
-    $utility      = new Wgblocks\Utility();
+    $utility      = new Common\SysUtility();
     $configurator = new Common\Configurator($helper->path());
 
     $tables = Helper::getHelper($moduleDirName)->getModule()->getInfo('tables');
@@ -100,19 +99,20 @@ function saveSampleData(): void
 {
     global $xoopsConfig;
 
-    $configurator = new Common\Configurator();
+    $helper = Wgblocks\Helper::getInstance();
+
+    $configurator = new Common\Configurator($helper->path());
 
     $moduleDirName      = \basename(\dirname(__DIR__));
-    $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 
     $tables = Helper::getHelper($moduleDirName)->getModule()->getInfo('tables');
 
     $languageFolder = __DIR__ . '/' . $xoopsConfig['language'];
     if (!\file_exists($languageFolder . '/')) {
-        Utility::createFolder($languageFolder . '/');
+        Common\SysUtility::createFolder($languageFolder . '/');
     }
     $exportFolder = $languageFolder . '/Exports-' . date('Y-m-d-H-i-s') . '/';
-    Utility::createFolder($exportFolder);
+    Common\SysUtility::createFolder($exportFolder);
 
     // save module tables
     foreach ($tables as $table) {
@@ -132,7 +132,7 @@ function saveSampleData(): void
         foreach (\array_keys($configurator->copyTestFolders) as $i) {
             $src  = $configurator->copyTestFolders[$i][1];
             $dest = $configurator->copyTestFolders[$i][0];
-            Utility::rcopy($src, $dest);
+            Common\SysUtility::rcopy($src, $dest);
         }
     }
     \redirect_header('../admin/index.php', 1, \constant('_CO_WGBLOCKS_SAVE_SAMPLEDATA_SUCCESS'));
